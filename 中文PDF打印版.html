@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>徐华 - 纸质简历（含二维码）</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'SimHei', sans-serif;
+            background: #f0f0f0;
+            padding: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* A4纸尺寸容器 */
+        .a4-container {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            padding: 20mm;
+            position: relative;
+        }
+
+        /* 打印样式 */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .a4-container {
+                box-shadow: none;
+                width: 100%;
+                padding: 15mm;
+            }
+            
+            .no-print {
+                display: none !important;
+            }
+            
+            .page-break {
+                page-break-before: always;
+            }
+        }
+
+        /* 控制面板（不打印） */
+        .control-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 210mm;
+            margin: 0 auto 20px;
+        }
+
+        .control-panel h3 {
+            margin-bottom: 15px;
+            color: #2563eb;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        /* 简历头部 */
+        .resume-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header-left {
+            flex: 1;
+        }
+
+        .name {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+
+        .job-title {
+            font-size: 16px;
+            color: #2563eb;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 13px;
+            color: #4b5563;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* 二维码区域 */
+        .qr-section {
+            text-align: center;
+            padding: 10px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        #qrcode {
+            margin-bottom: 5px;
+        }
+
+        .qr-text {
+            font-size: 11px;
+            color: #6b7280;
+            line-height: 1.4;
+        }
+
+        .qr-text strong {
+            color: #2563eb;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        /* 简历主体 */
+        .resume-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #1f2937;
+            border-left: 4px solid #2563eb;
+            padding-left: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .section-content {
+            font-size: 13px;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        .item {
+            margin-bottom: 12px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 3px;
+        }
+
+        .item-title {
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 13px;
+        }
+
+        .item-date {
+            font-size: 11px;
+            color: #6b7280;
+            white-space: nowrap;
+        }
+
+        .item-subtitle {
+            font-size: 12px;
+            color: #2563eb;
+            margin-bottom: 3px;
+        }
+
+        .item-desc {
+            font-size: 12px;
+            color: #4b5563;
+            padding-left: 10px;
+            border-left: 2px solid #e5e7eb;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: #eff6ff;
+            color: #2563eb;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            border: 1px solid #dbeafe;
+        }
+
+        /* 单列布局区域 */
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* 页脚提示 */
+        .footer-tip {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px dashed #d1d5db;
+            text-align: center;
+            font-size: 11px;
+            color: #9ca3af;
+        }
+
+        /* 提示框 */
+        .tips {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #92400e;
+        }
+
+        /* 链接样式 */
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* 强调文字 */
+        .highlight {
+            color: #2563eb;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 控制面板：设置二维码和打印（不打印） -->
+    <div class="control-panel no-print">
+        <h3>🛠️ 简历设置面板</h3>
+        
+        <div class="tips">
+            💡 <strong>使用提示：</strong>在下方输入您的电子简历网址，点击"生成二维码"即可。建议使用 GitHub Pages 或 个人域名托管电子简历，确保链接长期有效。
+        </div>
+
+        <div class="input-group">
+            <label>电子简历网址（URL）：</label>
+            <input type="text" id="resumeUrl" placeholder="https://yourname.github.io/resume" 
+                   value="https://saint77777777.github.io/resume">
+        </div>
+
+        <div class="input-group">
+            <label>二维码提示文字（可选）：</label>
+            <input type="text" id="qrHint" placeholder="扫码查看完整电子简历" 
+                   value="扫码查看完整电子简历与项目演示">
+        </div>
+
+        <button class="btn" onclick="generateQR()">🔄 生成/更新二维码</button>
+        <button class="btn btn-secondary" onclick="window.print()">🖨️ 打印简历</button>
+        <button class="btn btn-secondary" onclick="downloadPDF()">💾 保存为PDF</button>
+        
+        <div style="margin-top: 15px; font-size: 12px; color: #666;">
+            <strong>推荐托管平台：</strong>
+            <a href="https://pages.github.com/" target="_blank">GitHub Pages</a> | 
+            <a href="https://gitee.com/help/articles/4136" target="_blank">Gitee Pages</a> | 
+            <a href="https://www.netlify.com/" target="_blank">Netlify</a> |
+            <a href="https://vercel.com/" target="_blank">Vercel</a>
+        </div>
+    </div>
+
+    <!-- A4简历内容 -->
+    <div class="a4-container" id="resumeContent">
+        
+        <!-- 头部：个人信息 + 二维码 -->
+        <div class="resume-header">
+            <div class="header-left">
+                <div class="name">徐 华</div>
+                <div class="job-title">物联网开发工程师 / 嵌入式软件工程师</div>
+                
+                <div class="contact-info">
+                    <div class="contact-item">📱 181-7038-7787</div>
+                    <div class="contact-item">📧 xuh7799@gmail.com</div>
+                    <div class="contact-item">💻 github.com/saint77777777</div>
+                    <div class="contact-item">📍 上海中侨职业技术大学</div>
+                    <div class="contact-item">🎂 2005年生</div>
+                </div>
+            </div>
+            
+            <!-- 二维码区域 -->
+            <div class="qr-section">
+                <div id="qrcode"></div>
+                <div class="qr-text">
+                    <strong id="qrText">扫码查看完整电子简历</strong>
+                    <span style="font-size: 10px; color: #9ca3af;">在线作品集与项目演示</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主体内容 -->
+        <div class="resume-body">
+            
+            <!-- 教育背景 -->
+            <div class="section">
+                <div class="section-title">🎓 教育背景</div>
+                <div class="section-content">
+                    <div class="item">
+                        <div class="item-header">
+                            <span class="item-title">上海中侨职业技术大学</span>
+                            <span class="item-date">2023.09 - 2027.06</span>
+                        </div>
+                        <div class="item-subtitle">物联网工程技术（本科）</div>
+                        <div class="item-desc">
+                            主修：物联网组网技术、嵌入式系统开发、Linux服务器配置、传感器与检测技术、Java程序设计
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 专业技能 -->
+            <div class="section">
+                <div class="section-title">🛠️ 专业技能</div>
+                <div class="section-content">
+                    <div class="skills-list">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">C/C++</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">MQTT协议</span>
+                        <span class="skill-tag">ESP32</span>
+                        <span class="skill-tag">RT-Thread</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Linux</span>
+                        <span class="skill-tag">Android开发</span>
+                        <span class="skill-tag">AI Agent</span>
+                    </div>
+                    <div style="margin-top: 8px; font-size: 11px; color: #6b7280;">
+                        英语CET-4 | 具备技术文档阅读能力 | Git版本控制
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目经历 - 左栏 -->
+            <div class="section full-width">
+                <div class="section-title">📁 项目经历 <span style="font-size: 11px; color: #9ca3af; font-weight: normal;">（扫码查看项目演示视频与代码）</span></div>
+                <div class="section-content" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    
+                    <div class="item">
+                        <div class="item-header">
+                            <span class="item-title">基于 AT89C52 的多级 LCD 菜单交互系统</span>
+                            <span class="item-date">2026.02</span>
+                        </div>
+                        <div class="item-subtitle">个人开源项目 | GitHub托管</div>
+                        <div class="item-desc">
+                            • 使用AT89C52单片机实现多界面菜单系统<br>
+                            • 状态机管理界面逻辑，按键边沿检测与软件消抖<br>
+                            • 模块化设计，便于扩展EEPROM等功能
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="item-header">
+                            <span class="item-title">智慧农业环境监测系统</span>
+                            <span class="item-date">2024.06</span>
+                        </div>
+                        <div class="item-subtitle">ESP32+MQTT+Android全栈开发</div>
+                        <div class="item-desc">
+                            • ESP32主控+DHT11采集，MQTT协议上传云端<br>
+                            • Python轻量级后端API，Android实时可视化<br>
+                            • 阈值报警：温度>35℃或湿度<40%自动推送
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 实践经历 -->
+            <div class="section">
+                <div class="section-title">🚀 实践与研习</div>
+                <div class="section-content">
+                    <div class="item">
+                        <div class="item-header">
+                            <span class="item-title">华为全联接大会 2024</span>
+                            <span class="item-date">2024.09</span>
+                        </div>
+                        <div class="item-desc">学习MindSpore AI框架在边缘计算场景的应用</div>
+                    </div>
+                    <div class="item">
+                        <div class="item-header">
+                            <span class="item-title">RT-Thread开发者大会</span>
+                            <span class="item-date">2023.12</span>
+                        </div>
+                        <div class="item-desc">实践STM32上运行轻量级LLM控制外设</div>
+                    </div>
+                    <div class="item">
+                        <div class="item-header">
+                            <span class="item-title">华为云HCSD校园沙龙</span>
+                            <span class="item-date">2023.12</span>
+                        </div>
+                        <div class="item-desc">获得华为云开发者认证，完成Stable Diffusion部署</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 证书荣誉 -->
+            <div class="section">
+                <div class="section-title">🏆 证书荣誉</div>
+                <div class="section-content">
+                    <div class="item-desc" style="border-left: none; padding-left: 0;">
+                        • 英语四级证书（CET-4）<br>
+                        • 华为云开发者认证（HCSD）<br>
+                        • 国家汉字应用水平测试三级
+                    </div>
+                </div>
+            </div>
+
+            <!-- 自我评价 -->
+            <div class="section full-width">
+                <div class="section-title">💡 自我评价</div>
+                <div class="section-content" style="font-size: 12px; line-height: 1.8; color: #374151;">
+                    对物联网全栈开发有浓厚兴趣，具备从硬件传感器到移动端应用的完整项目经验。熟悉MQTT等物联网核心协议，关注AIoT与边缘计算技术趋势。
+                    独立完成过Clawdbot等开源AI工具的本地化部署与二次开发，具备较强的技术文档阅读能力和自主学习能力，适应敏捷开发节奏。
+                    <span class="highlight">详细信息与项目代码请扫描二维码查看在线简历。</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer-tip">
+            本简历支持扫码访问在线版本，包含详细项目文档、代码仓库链接及演示视频 | 更新时间：2026年2月
+        </div>
+
+    </div>
+
+    <script>
+        let qrcode = null;
+
+        // 生成二维码
+        function generateQR() {
+            const url = document.getElementById('resumeUrl').value.trim();
+            const hint = document.getElementById('qrHint').value.trim();
+            
+            if (!url) {
+                alert('请输入电子简历网址！');
+                return;
+            }
+
+            // 更新提示文字
+            if (hint) {
+                document.getElementById('qrText').textContent = hint;
+            }
+
+            // 清空旧二维码
+            const qrContainer = document.getElementById('qrcode');
+            qrContainer.innerHTML = '';
+
+            // 生成新二维码
+            try {
+                qrcode = new QRCode(qrContainer, {
+                    text: url,
+                    width: 90,
+                    height: 90,
+                    colorDark : "#1f2937",
+                    colorLight : "#ffffff",
+                    correctLevel : QRCode.CorrectLevel.H
+                });
+
+                // 保存设置到本地
+                localStorage.setItem('resumeUrl', url);
+                localStorage.setItem('qrHint', hint);
+                
+                console.log('二维码已生成：', url);
+            } catch (e) {
+                alert('生成二维码失败，请检查网址格式是否正确');
+                console.error(e);
+            }
+        }
+
+        // 页面加载时恢复设置
+        window.onload = function() {
+            const savedUrl = localStorage.getItem('resumeUrl');
+            const savedHint = localStorage.getItem('qrHint');
+            
+            if (savedUrl) {
+                document.getElementById('resumeUrl').value = savedUrl;
+            }
+            if (savedHint) {
+                document.getElementById('qrHint').value = savedHint;
+            }
+            
+            // 自动生成二维码
+            generateQR();
+        };
+
+        // 下载PDF功能（使用浏览器打印另存为PDF）
+        function downloadPDF() {
+            // 提示用户如何使用浏览器的另存为PDF功能
+            const tips = `
+保存PDF方法：
+1. 点击"打印简历"按钮
+2. 在打印对话框中选择"另存为PDF"（Save as PDF）
+3. 纸张尺寸选择 A4
+4. 边距选择"默认"或"无"
+5. 勾选"背景图形"（如有此选项）
+6. 点击保存
+
+推荐浏览器：Chrome、Edge、Safari（打印效果最佳）
+            `;
+            alert(tips);
+        }
+
+        // 监听Enter键快速生成
+        document.getElementById('resumeUrl').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                generateQR();
+            }
+        });
+    </script>
+
+</body>
+</html>
