@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Xu Hua - IoT Development Engineer | Embedded Software Engineer">
+    <meta name="keywords" content="IoT, Embedded Systems, ESP32, MQTT, RT-Thread, Python, Smart Hardware">
+    <title>Xu Hua | IoT Development Engineer - Resume</title>
+    <style>
+        :root {
+            --primary: #0ea5e9;
+            --secondary: #6366f1;
+            --accent: #10b981;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+            --card-bg: rgba(30, 41, 59, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .circuit-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            height: 1px;
+            width: 100%;
+            animation: scan 8s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(-100vh); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            background: rgba(14, 165, 233, 0.2);
+            border: 1px solid var(--primary);
+            border-radius: 20px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .lang-switch:hover {
+            background: rgba(14, 165, 233, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .lang-switch .flag {
+            font-size: 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 6rem 2rem 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 0;
+            position: relative;
+        }
+
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 30px rgba(14, 165, 233, 0.3);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .avatar::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .upload-hint {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .avatar-container:hover .upload-hint {
+            opacity: 1;
+        }
+
+        #avatarInput {
+            display: none;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #fff, var(--gray));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .title-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid var(--secondary);
+            border-radius: 20px;
+            color: var(--secondary);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            width: 100%;
+            max-width: 800px;
+            margin-top: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, border-color 0.3s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        section {
+            margin: 3rem 0;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            border-bottom: 2px solid rgba(14, 165, 233, 0.3);
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::before {
+            content: '▹';
+            color: var(--accent);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+
+        .card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .card-subtitle {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .date-badge {
+            padding: 0.3rem 0.8rem;
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--accent);
+            border-radius: 12px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .skill-tag {
+            padding: 0.4rem 1rem;
+            background: rgba(14, 165, 233, 0.15);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--primary);
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            background: rgba(14, 165, 233, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
+        }
+
+        .skill-category {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-category h4 {
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .project-highlights {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .project-highlights li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--gray);
+        }
+
+        .project-highlights li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tech-item {
+            padding: 0.2rem 0.6rem;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: var(--secondary);
+        }
+
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .cert-card {
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+
+        .cert-icon {
+            font-size: 1.5rem;
+        }
+
+        .summary-box {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(14, 165, 233, 0.1));
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            line-height: 1.8;
+            color: var(--gray);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-box::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            font-size: 4rem;
+            color: rgba(99, 102, 241, 0.2);
+            font-family: serif;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 3rem;
+        }
+
+        .github-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-header {
+                flex-direction: column;
+            }
+            
+            .avatar-container {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .avatar {
+                width: 120px;
+                height: 120px;
+            }
+
+            .lang-switch span {
+                display: none;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .card, .contact-item, .cert-card {
+                background: #f5f5f5;
+                border: 1px solid #ddd;
+                break-inside: avoid;
+            }
+            
+            nav, .bg-animation, .upload-hint {
+                display: none;
+            }
+            
+            .container {
+                padding-top: 2rem;
+            }
+            
+            .avatar {
+                box-shadow: none;
+                border: 2px solid #ddd;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+
+        .change-photo-btn {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+            z-index: 10;
+        }
+
+        .change-photo-btn:hover {
+            transform: scale(1.1);
+            background: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="circuit-line" style="animation-delay: 0s; top: 10%;"></div>
+        <div class="circuit-line" style="animation-delay: 2s; top: 30%;"></div>
+        <div class="circuit-line" style="animation-delay: 4s; top: 50%;"></div>
+        <div class="circuit-line" style="animation-delay: 6s; top: 70%;"></div>
+    </div>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">XU.HUA</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li>
+                    <a href="index.html" class="lang-switch" title="Switch to Chinese">
+                        <span class="flag">🇨🇳</span>
+                        <span>中文</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header id="about">
+            <div class="profile-section">
+                <div class="avatar-container">
+                    <div class="avatar" id="avatar" onclick="document.getElementById('avatarInput').click()">
+                        <span id="avatarText">X</span>
+                        <img id="avatarImg" style="display: none;" alt="Xu Hua Photo">
+                    </div>
+                    <button class="change-photo-btn" onclick="event.stopPropagation(); document.getElementById('avatarInput').click()" title="Change Photo">
+                        📷
+                    </button>
+                    <div class="upload-hint">Click to change photo</div>
+                    <input type="file" id="avatarInput" accept="image/*" onchange="changeAvatar(this)">
+                </div>
+                
+                <h1>Xu Hua</h1>
+                <span class="title-badge">IoT Development Engineer / Embedded Software Engineer</span>
+                
+                <div class="contact-grid">
+                    <a href="tel:18170387787" class="contact-item">
+                        <span class="icon">📱</span>
+                        <span>+86 181-7038-7787</span>
+                    </a>
+                    <a href="mailto:xuh7799@gmail.com" class="contact-item">
+                        <span class="icon">📧</span>
+                        <span>xuh7799@gmail.com</span>
+                    </a>
+                    <div class="contact-item">
+                        <span class="icon">📍</span>
+                        <span>Shanghai Zhongqiao Vocational & Technical University</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="icon">🎂</span>
+                        <span>Born 2005</span>
+                    </div>
+                    <a href="https://github.com/Saint77777777" target="_blank" class="contact-item">
+                        <span class="icon">💻</span>
+                        <span>github.com/Saint77777777</span>
+                    </a>
+                    <div class="contact-item">
+                        <span class="icon">🌐</span>
+                        <span>CET-4 / Basic Japanese</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section style="animation-delay: 0.1s;">
+            <h2 class="section-title">Education</h2>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Shanghai Zhongqiao Vocational & Technical University</div>
+                        <div class="card-subtitle">Bachelor of Internet of Things Engineering</div>
+                    </div>
+                    <span class="date-badge">Sept 2023 - June 2027 (Expected)</span>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <strong style="color: var(--primary);">Major Courses:</strong>
+                    <p style="color: var(--gray); margin-top: 0.5rem;">
+                        IoT Networking Technology, Embedded System Development, Linux Server Configuration, Computer Network Technology, Sensor & Detection Technology, Java Programming, Database Principles and Applications
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" style="animation-delay: 0.2s;">
+            <h2 class="section-title">Professional Skills</h2>
+            
+            <div class="skill-category">
+                <h4>Programming Languages</h4>
+                <div class="skills-container">
+                    <span class="skill-tag">Python (Proficient)</span>
+                    <span class="skill-tag">Java (Familiar)</span>
+                    <span class="skill-tag">C/C++ (Embedded Development)</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h4>IoT Technologies</h4>
+                <div class="skills-container">
+                    <span class="skill-tag">MQTT Protocol</span>
+                    <span class="skill-tag">Sensor Data Acquisition</span>
+                    <span class="skill-tag">Serial Communication</span>
+                    <span class="skill-tag">WiFi/Bluetooth Modules</span>
+                    <span class="skill-tag">ESP32 Development</span>
+                    <span class="skill-tag">RT-Thread RTOS</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h4>Development Tools & Environment</h4>
+                <div class="skills-container">
+                    <span class="skill-tag">Android Studio</span>
+                    <span class="skill-tag">PyCharm</span>
+                    <span class="skill-tag">Git Version Control</span>
+                    <span class="skill-tag">Linux Operations</span>
+                    <span class="skill-tag">MySQL Database</span>
+                    <span class="skill-tag">Docker/Containerization</span>
+                    <span class="skill-tag">Clawdbot Deployment</span>
+                    <span class="skill-tag">AI Agent Automation</span>
+                    <span class="skill-tag">Edge Node Configuration</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" style="animation-delay: 0.3s;">
+            <h2 class="section-title">Project Experience</h2>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Multi-level LCD Menu Interaction System Based on AT89C52</div>
+                        <div class="card-subtitle">Personal Project | Open Source Contribution</div>
+                    </div>
+                    <span class="date-badge">Feb 2026</span>
+                </div>
+                <div class="tech-stack">
+                    <span class="tech-item">AT89C52</span>
+                    <span class="tech-item">LCD1602</span>
+                    <span class="tech-item">State Machine</span>
+                    <span class="tech-item">GitHub</span>
+                </div>
+                <ul class="project-highlights">
+                    <li>Implemented multi-interface menu system using AT89C52 microcontroller and LCD1602 display module</li>
+                    <li>Achieved up/down selection, confirm and return operations through independent buttons</li>
+                    <li>Managed interface logic using state machine approach to avoid interface transition confusion</li>
+                    <li>Implemented button edge detection and software debouncing to solve false trigger issues</li>
+                    <li>Clear system structure for easy expansion of counter, EEPROM and other functional modules</li>
+                    <li><strong style="color: var(--accent);">Open Source:</strong> Project code hosted on GitHub with complete technical documentation and modular interfaces</li>
+                </ul>
+                <div style="margin-top: 1rem;">
+                    <a href="https://github.com/Saint77777777/mcs51-lcd-menu" target="_blank" style="color: var(--primary); text-decoration: none; font-size: 0.9rem;">
+                        🔗 View Project Code →
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Smart Agriculture Environment Monitoring System</div>
+                        <div class="card-subtitle">Complete IoT Solution | Remote Monitoring & Automation Control</div>
+                    </div>
+                    <span class="date-badge">June 2024</span>
+                </div>
+                <div class="tech-stack">
+                    <span class="tech-item">ESP32</span>
+                    <span class="tech-item">MQTT</span>
+                    <span class="tech-item">Python</span>
+                    <span class="tech-item">Android Studio</span>
+                    <span class="tech-item">DHT11</span>
+                    <span class="tech-item">RESTful API</span>
+                </div>
+                <ul class="project-highlights">
+                    <li>Used ESP32 as main controller, collected temperature and humidity data through DHT11 sensors, uploaded to cloud via MQTT protocol</li>
+                    <li>Built lightweight backend API based on Python, implemented data reception, storage and command distribution</li>
+                    <li>Developed Android client for real-time data visualization, historical curve queries, remote control of fans/humidifiers</li>
+                    <li>Implemented threshold alarm function: automatic push notification when temperature exceeds 35°C or humidity drops below 40%</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="experience" style="animation-delay: 0.4s;">
+            <h2 class="section-title">Practical Experience & Training</h2>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Huawei Connect 2024</div>
+                        <div class="card-subtitle">Conference Theme: "Win-Win Industrial Intelligence"</div>
+                    </div>
+                    <span class="date-badge">Sept 2024</span>
+                </div>
+                <p style="color: var(--gray);">
+                    Focused on learning MindSpore AI framework applications in edge computing scenarios, gained understanding of AI chips and intelligent driving technology trends.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">RT-Thread Developer Conference</div>
+                        <div class="card-subtitle">Real-Time Operating System Applications</div>
+                    </div>
+                    <span class="date-badge">Dec 2023</span>
+                </div>
+                <p style="color: var(--gray);">
+                    In-depth study of RT-Thread RTOS applications on MCUs, practiced running lightweight LLM to control peripherals on STM32, completed GPIO, PWM and other driver development exercises.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Huawei Cloud HCSD Campus Salon</div>
+                        <div class="card-subtitle">Huawei Cloud Developer Certification</div>
+                    </div>
+                    <span class="date-badge">Dec 2023</span>
+                </div>
+                <p style="color: var(--gray);">
+                    Obtained Huawei Cloud Developer Certification, completed Stable Diffusion AI painting project deployment, familiar with cloud server basic operations.
+                </p>
+            </div>
+        </section>
+
+        <section style="animation-delay: 0.5s;">
+            <h2 class="section-title">Certifications & Honors</h2>
+            <div class="certs-grid">
+                <div class="cert-card">
+                    <span class="cert-icon">🏆</span>
+                    <div>
+                        <div style="font-weight: 600;">CET-4 Certificate</div>
+                        <div style="font-size: 0.85rem; color: var(--gray);">Capable of technical document reading and daily work communication</div>
+                    </div>
+                </div>
+                <div class="cert-card">
+                    <span class="cert-icon">📜</span>
+                    <div>
+                        <div style="font-weight: 600;">National Chinese Character Proficiency Test</div>
+                        <div style="font-size: 0.85rem; color: var(--gray);">Level 3</div>
+                    </div>
+                </div>
+                <div class="cert-card">
+                    <span class="cert-icon">☁️</span>
+                    <div>
+                        <div style="font-weight: 600;">Huawei Cloud Developer Certification</div>
+                        <div style="font-size: 0.85rem; color: var(--gray);">HCSD</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="animation-delay: 0.6s;">
+            <h2 class="section-title">Self-Assessment</h2>
+            <div class="summary-box">
+                <p>
+                    Passionate about IoT full-stack development with complete project experience from hardware sensors to mobile applications. Familiar with core IoT protocols such as MQTT, keeping up with AIoT and edge computing technology trends. Strong technical document reading ability and self-learning capability, adaptable to agile development pace, with emphasis on code standards and documentation.
+                </p>
+                <p style="margin-top: 1rem;">
+                    Strong interest in IoT full-stack and AIoT, capable of independent hands-on work, completed localization deployment and secondary development of open-source AI tools such as Clawdbot. Focused on large model edge deployment (Local LLM) and automated operations technologies.
+                </p>
+            </div>
+        </section>
+
+        <footer id="contact">
+            <p>© 2026 Xu Hua | IoT Development Engineer</p>
+            <a href="https://github.com/Saint77777777" target="_blank" class="github-link">
+                <svg height="20" width="20" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+                Visit My GitHub Profile
+            </a>
+        </footer>
+    </div>
+
+    <script>
+        function changeAvatar(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const img = document.getElementById('avatarImg');
+                    const text = document.getElementById('avatarText');
+                    
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                    text.style.display = 'none';
+                    
+                    localStorage.setItem('avatar', e.target.result);
+                };
+                
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        window.onload = function() {
+            const savedAvatar = localStorage.getItem('avatar');
+            if (savedAvatar) {
+                const img = document.getElementById('avatarImg');
+                const text = document.getElementById('avatarText');
+                img.src = savedAvatar;
+                img.style.display = 'block';
+                text.style.display = 'none';
+            }
+        };
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.3)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        document.querySelectorAll('.skill-tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                this.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    this.style.transform = 'translateY(-2px)';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
