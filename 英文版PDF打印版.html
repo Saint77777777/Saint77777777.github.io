@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xu Hua - IoT Development Engineer (Print Version)</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: A4;
+            margin: 15mm;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            font-size: 10.5pt;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 15mm;
+            margin: 0 auto;
+            background: white;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid #0ea5e9;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .header-left {
+            flex: 1;
+        }
+
+        .name {
+            font-size: 24pt;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+
+        .job-title {
+            font-size: 12pt;
+            color: #0ea5e9;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 9pt;
+            color: #555;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .qr-section {
+            text-align: center;
+            padding: 8px;
+            background: #f0f9ff;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+        }
+
+        #qrcode {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 5px;
+        }
+
+        .qr-text {
+            font-size: 8pt;
+            color: #666;
+            line-height: 1.3;
+        }
+
+        .section {
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #0ea5e9;
+            border-left: 3px solid #0ea5e9;
+            padding-left: 8px;
+            margin-bottom: 8px;
+            margin-top: 10px;
+        }
+
+        .item {
+            margin-bottom: 8px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .item-title {
+            font-weight: 600;
+            color: #1a1a1a;
+            font-size: 10.5pt;
+        }
+
+        .item-date {
+            font-size: 9pt;
+            color: #666;
+        }
+
+        .item-subtitle {
+            font-size: 9.5pt;
+            color: #0ea5e9;
+            margin: 2px 0;
+        }
+
+        .item-desc {
+            font-size: 9.5pt;
+            color: #555;
+            padding-left: 10px;
+            border-left: 2px solid #e0e0e0;
+            margin-top: 3px;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 5px;
+        }
+
+        .skill-tag {
+            background: #f0f9ff;
+            color: #0ea5e9;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 9pt;
+            border: 1px solid #bae6fd;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .summary-text {
+            font-size: 9.5pt;
+            color: #555;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .footer {
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px dashed #ccc;
+            text-align: center;
+            font-size: 8pt;
+            color: #999;
+        }
+
+        @media print {
+            .page {
+                width: 100%;
+                padding: 0;
+            }
+            
+            .no-print {
+                display: none;
+            }
+        }
+
+        @media screen {
+            body {
+                background: #f0f0f0;
+            }
+            
+            .page {
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+                margin: 20px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="header">
+            <div class="header-left">
+                <div class="name">Xu Hua</div>
+                <div class="job-title">IoT Development Engineer / Embedded Software Engineer</div>
+                
+                <div class="contact-info">
+                    <div class="contact-item">📱 +86 181-7038-7787</div>
+                    <div class="contact-item">📧 xuh7799@gmail.com</div>
+                    <div class="contact-item">💻 github.com/Saint77777777</div>
+                    <div class="contact-item">📍 Shanghai Zhongqiao Vocational & Technical University</div>
+                    <div class="contact-item">🎂 Born 2005 | Shangrao, Jiangxi</div>
+                    <div class="contact-item">🌐 CET-4 / Basic Japanese</div>
+                </div>
+            </div>
+            
+            <div class="qr-section no-print">
+                <div id="qrcode"></div>
+                <div class="qr-text">
+                    <strong>Scan for Online Resume</strong><br>
+                    Complete Portfolio & Projects
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Education</div>
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">Shanghai Zhongqiao Vocational & Technical University — B.E. Internet of Things Engineering</span>
+                    <span class="item-date">Sept 2023 - June 2027</span>
+                </div>
+                <div class="item-desc">
+                    Major Courses: IoT Networking Technology, Embedded System Development, Linux Server Configuration, Sensor & Detection Technology, Java Programming, Database Principles and Applications
+                </div>
+            </div>
+        </div>
+
+        <div class="two-column">
+            <div>
+                <div class="section">
+                    <div class="section-title">Professional Skills</div>
+                    <div style="font-size: 9pt; color: #666; margin-bottom: 5px;">Programming Languages</div>
+                    <div class="skills-list">
+                        <span class="skill-tag">Python (Proficient)</span>
+                        <span class="skill-tag">Java (Familiar)</span>
+                        <span class="skill-tag">C/C++</span>
+                    </div>
+                    
+                    <div style="font-size: 9pt; color: #666; margin: 8px 0 5px;">IoT Technologies</div>
+                    <div class="skills-list">
+                        <span class="skill-tag">MQTT Protocol</span>
+                        <span class="skill-tag">ESP32</span>
+                        <span class="skill-tag">RT-Thread</span>
+                        <span class="skill-tag">Sensor Data</span>
+                    </div>
+                    
+                    <div style="font-size: 9pt; color: #666; margin: 8px 0 5px;">Development Tools</div>
+                    <div class="skills-list">
+                        <span class="skill-tag">Android Studio</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Linux</span>
+                        <span class="skill-tag">Docker</span>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">Certifications</div>
+                    <div class="item-desc" style="border-left: none; padding-left: 0;">
+                        • CET-4 English Certificate<br>
+                        • Huawei Cloud Developer Certification (HCSD)<br>
+                        • National Chinese Character Proficiency Test Level 3
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="section">
+                    <div class="section-title">Project Experience</div>
+                    
+                    <div class="item">
+                        <div class="item-header">
+                            <span class="item-title">Smart Agriculture Monitoring System</span>
+                            <span class="item-date">June 2024</span>
+                        </div>
+                        <div class="item-subtitle">ESP32 + MQTT + Android Full-Stack</div>
+                        <div class="item-desc">
+                            • Built IoT platform with ESP32, DHT11 sensors, MQTT cloud communication<br>
+                            • Developed Python backend API and Android client for visualization<br>
+                            • Implemented threshold alarms, 99% system stability
+                        </div>
+                    </div>
+
+                    <div class="item">
+                        <div class="item-header">
+                            <span class="item-title">LCD Menu System (AT89C52)</span>
+                            <span class="item-date">Feb 2026</span>
+                        </div>
+                        <div class="item-subtitle">Embedded Development | GitHub Open Source</div>
+                        <div class="item-desc">
+                            • Designed multi-level menu system with state machine architecture<br>
+                            • Implemented button debouncing and edge detection<br>
+                            • Modular design for easy functional expansion
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">Practical Experience</div>
+                    <div class="item">
+                        <div class="item-header">
+                            <span class="item-title">Huawei Connect 2024</span>
+                            <span class="item-date">Sept 2024</span>
+                        </div>
+                        <div class="item-desc">MindSpore AI framework in edge computing applications</div>
+                    </div>
+                    <div class="item">
+                        <div class="item-header">
+                            <span class="item-title">RT-Thread Developer Conference</span>
+                            <span class="item-date">Dec 2023</span>
+                        </div>
+                        <div class="item-desc">RTOS applications on STM32, GPIO/PWM driver development</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Self-Assessment</div>
+            <div class="summary-text">
+                <strong>Technical Strengths:</strong> Full-stack capabilities from hardware sensors to mobile applications, familiar with MQTT and core IoT protocols, keeping up with AIoT and edge computing trends.<br><br>
+                <strong>Personal Qualities:</strong> Strong self-learning ability and technical document reading skills, adaptable to agile development, emphasis on code standards and documentation. Completed independent deployment of open-source AI tools like Clawdbot and AI Agent automation workflows.
+            </div>
+        </div>
+
+        <div class="footer">
+            Online Resume: https://saint77777777.github.io/ | Updated: February 2026
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            new QRCode(document.getElementById("qrcode"), {
+                text: "https://saint77777777.github.io/",
+                width: 80,
+                height: 80,
+                colorDark : "#1a1a1a",
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.H
+            });
+        };
+    </script>
+</body>
+</html>
